@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio Cá Nhân - Mẫu</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* === Settings chung & Biến CSS === */
+    :root{
+      --main-color: #0b3d91; /* đổi để thay theme (ví dụ: darkred) */
+      --accent-color: #ff7a59;
+      --bg: #fafafa;
+      --text: #122028;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      --padding-size: 16px; /* cũng có thể đổi */
+      --container-width: 1100px;
+      --radius: 8px;
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    /* === Base === */
+    *, *::before, *::after { box-sizing: border-box; }
+    html,body { height: 100%; margin: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--container-width);
+      padding: 24px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* === Header & Navbar (Flexbox) === */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--main-color);
+      position: relative;
+    }
+
+    .logo::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+      border-radius: 2px;
+      display: inline-block;
+      transform: rotate(20deg);
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    nav a {
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+      font-weight: 500;
+      color: rgba(2,8,23,0.8);
+    }
+
+    nav a:hover {
+      background: rgba(11,61,145,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* === Hero (Flexbox for centering on mobile) === */
+    .hero {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 4px solid rgba(11,61,145,0.08);
+      box-shadow: 0 8px 20px rgba(11,61,145,0.06);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      max-width: 100%;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--main-color);
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      color: rgba(2,8,23,0.75);
+      padding: 0 6px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--main-color);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--main-color);
+      border: 2px solid rgba(11,61,145,0.08);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(11,61,145,0.12);
+    }
+
+    /* === Projects (Grid) === */
+    section#projects {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 14px 0;
+      font-size: 1.125rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(11,61,145,0.12);
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 160px;
+      background: #e9eef7;
+      display: block;
+      overflow: hidden;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-body {
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      flex-direction: column;
+    }
+
+    .project-body h3 { margin: 0; font-size: 1rem; color: var(--main-color); }
+    .project-body p { margin: 0; color: rgba(2,8,23,0.65); font-size: 0.95rem; }
+
+    .project-tags {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 6px 8px;
+      background: rgba(11,61,145,0.06);
+      color: var(--main-color);
+      border-radius: 6px;
+    }
+
+    /* === Skills (flex grid) === */
+    #skills {
+      margin-bottom: 28px;
+    }
+
+    .skills-grid {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .skill {
+      background: white;
+      padding: 10px 12px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      font-weight: 600;
+      color: var(--main-color);
+      transition: transform 0.18s ease;
+    }
+
+    .skill:hover { transform: translateY(-4px); }
+
+    /* === Contact / Footer === */
+    footer {
+      margin-top: 12px;
+      padding: 18px;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(2,8,23,0.04);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .socials a:hover { transform: translateY(-3px); background: rgba(11,61,145,0.08); }
+
+    /* === Responsive: mobile-first then desktop adjustments === */
+    @media (min-width: 640px) {
+      .hero {
+        padding: 36px;
+      }
+
+      header {
+        gap: 24px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      /* header align */
+      header { align-items: center; }
+
+      /* hero becomes row with avatar and text */
+      .hero {
+        flex-direction: row;
+        text-align: left;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .hero-inner { align-items: flex-start; }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .project-thumb { height: 180px; }
+    }
+
+    @media (min-width: 992px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero h1 { font-size: 2rem; }
+    }
+
+    /* images responsive */
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* small utility */
+    .muted { color: rgba(2,8,23,0.55); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Lê Phú Sơn</div>
+
+      <nav aria-label="Primary">
+        <a href="#hero">Giới thiệu</a>
+        <a href="#projects">Dự án</a>
+        <a href="#skills">Kỹ năng</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section id="hero" class="hero" aria-labelledby="hero-title">
+        <div class="avatar" aria-hidden="true">
+          <img src="avata.jfif" alt="Ảnh đại diện">
+        </div>
+
+        <div class="hero-inner">
+          <h1 id="hero-title">Xin chào, tôi là Lê Phú Sơn</h1>
+          <p>Tôi là sinh viên CNTT tập trung vào giao diện thân thiện, responsive và tương tác mượt mà. Tôi xây dựng web sử dụng HTML, CSS hiện đại.</p>
+
+          <div class="cta-row">
+            <a class="btn" href="#projects">Xem dự án</a>
+            <a class="btn secondary" href="#contact">Liên hệ</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">Dự án tiêu biểu</h2>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <figure class="project-thumb">
+              <img src="landing.jfif" alt="Project 1 screenshot">
+            </figure>
+            <div class="project-body">
+              <h3>Landing Page Thương mại</h3>
+              <p class="muted">Landing page bán sản phẩm với layout responsive và form đặt hàng.</p>
+              <div class="project-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">Responsive</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="project-thumb">
+              <img src="grid.jfif" alt="Project 2 screenshot">
+            </figure>
+            <div class="project-body">
+              <h3>Dashboard Admin</h3>
+              <p class="muted">Bảng điều khiển với Grid, biểu đồ và layout động cho dữ liệu.</p>
+              <div class="project-tags">
+                <span class="tag">CSS Grid</span>
+                <span class="tag">Flexbox</span>
+                <span class="tag">JS</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="project-thumb">
+              <img src="app.png" alt="Project 3 screenshot">
+            </figure>
+            <div class="project-body">
+              <h3>Ứng dụng Todo</h3>
+              <p class="muted">Ứng dụng quản lý công việc đơn giản, có animation và trạng thái.</p>
+              <div class="project-tags">
+                <span class="tag">JavaScript</span>
+                <span class="tag">Accessibility</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 class="section-title" id="skills-title">Kỹ năng</h2>
+        <div class="skills-grid" role="list">
+          <div class="skill" role="listitem">HTML</div>
+          <div class="skill" role="listitem">CSS</div>
+          <div class="skill" role="listitem">Flexbox</div>
+          <div class="skill" role="listitem">Grid</div>
+          <div class="skill" role="listitem">Responsive Design</div>
+        </div>
+      </section>
+
+      <!-- Contact / Footer -->
+      <footer id="contact">
+        <div>
+          <div style="font-weight:700">Lê Phú Sơn</div>
+          <div class="muted">Frontend Developer • Hà Nội, Việt Nam</div>
+        </div>
+
+        <div class="socials" aria-label="Mạng xã hội">
+          <a href="#" title="GitHub" aria-label="GitHub">GH</a>
+          <a href="#" title="LinkedIn" aria-label="LinkedIn">IN</a>
+          <a href="#" title="Email" aria-label="Email">@</a>
+        </div>
+
+        <div class="muted">© 2025 Lê Phú Sơn</div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
